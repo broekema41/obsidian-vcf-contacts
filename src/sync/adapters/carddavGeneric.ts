@@ -176,7 +176,7 @@ export function carddavGenericAdapter(): AdapterInterface {
       method: 'GET',
       headers: {
         Authorization: getAuthHeader(settings),
-        ['Accept']: 'text/vcard; version=4.0; charset=utf-8;'
+        ['Accept']: 'text/vcard; version=4.0; charset=utf-8'
       }
     });
 
@@ -192,6 +192,11 @@ export function carddavGenericAdapter(): AdapterInterface {
 
   const push = async (vcard: VCardRaw): Promise<AppHttpResponse> => {
     const settings = getSettings();
+
+    if (!vcard.raw) {
+      return { status: 400, data: '', headers: {}, errorMessage: 'Empty VCF body' };
+    }
+
     const vcfUrl = settings.CardDAV.addressBookUrl + `/${vcard.uid}.vcf`;
     return await PlatformHttpClient.request({
       url: vcfUrl,
@@ -199,7 +204,7 @@ export function carddavGenericAdapter(): AdapterInterface {
       body: vcard.raw,
       headers: {
         ['Authorization']: getAuthHeader(settings),
-        ['Content-Type']: 'text/vcard; version=4.0; charset=utf-8;'
+        ['Content-Type']: 'text/vcard; version=4.0; charset=utf-8'
       }
     });
   }
