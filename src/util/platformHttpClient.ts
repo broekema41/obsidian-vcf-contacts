@@ -75,7 +75,7 @@ async function nodeRequest(
   // Serialize up front so we can send a Content-Length. Without it Node falls
   // back to chunked encoding, which some servers (e.g. Radicale) read as an empty body.
   let payload: string | Buffer | undefined;
-  if (body) {
+  if (body !== undefined && body !== null) {
     payload = typeof body === 'object' && !Buffer.isBuffer(body) ? JSON.stringify(body) : body;
   }
 
